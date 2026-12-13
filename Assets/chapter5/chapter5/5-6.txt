@@ -1,0 +1,43 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ArrowController : MonoBehaviour
+{
+    GameObject player;
+
+    void Start()
+    {
+        this.player = GameObject.Find("player");  
+    }
+
+    void Update()
+    {
+        // 每個影格等速落下
+        transform.Translate(0, -0.1f, 0);
+        
+        // 當物件跑出畫面就刪除
+        if (transform.position.y < -5.0f)
+        {
+            Destroy(gameObject);
+        }
+
+        // 碰撞偵測
+        Vector2 p1 = transform.position;              // 箭頭的圓心座標
+        Vector2 p2 = this.player.transform.position;  // 角色的圓心座標
+        Vector2 dir = p1 - p2;
+        float d = dir.magnitude;
+        float r1 = 0.5f;  // 箭頭的半徑
+        float r2 = 1.0f;  // 角色的半徑
+
+        if (d < r1 + r2)
+        {
+            // 刺到角色時通知導演
+            GameObject director = GameObject.Find("GameDirector");
+            director.GetComponent<GameDirector>().DecreaseHp();
+
+            // 發生碰撞就刪除箭頭
+            Destroy(gameObject);
+        }
+    }
+}

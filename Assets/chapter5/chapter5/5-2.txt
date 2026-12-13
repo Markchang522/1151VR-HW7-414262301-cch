@@ -1,0 +1,23 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ArrowController : MonoBehaviour
+{
+    void Start()
+    {
+        
+    }
+
+    void Update()
+    {
+        // 每個影格等速落下
+        transform.Translate(0, -0.1f, 0);
+
+        // 當物件跑出畫面就刪除
+        if (transform.position.y < -5.0f)
+        {
+            Destroy(gameObject);
+        }
+    }
+}

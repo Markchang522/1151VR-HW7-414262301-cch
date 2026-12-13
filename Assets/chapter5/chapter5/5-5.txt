@@ -1,0 +1,19 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI; // 用到 UI 就要記得加這一行
+
+public class GameDirector : MonoBehaviour
+{
+    GameObject hpGauge;
+
+    void Start()
+    {
+        this.hpGauge = GameObject.Find("hpGauge");
+    }
+
+    public void DecreaseHp()
+    {
+        this.hpGauge.GetComponent<Image>().fillAmount -= 0.1f;
+    }
+}
